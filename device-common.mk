@@ -180,6 +180,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     device/asus/flo/audio_effects.conf:system/vendor/etc/audio_effects.conf
 
+# Monitor device rotation for speaker channel swap
+PRODUCT_PROPERTY_OVERRIDES += \
+	ro.audio.monitorRotation=true
+
 PRODUCT_PACKAGES += \
 	hci_qcomm_init
 
@@ -242,7 +246,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
         ro.qc.sensors.wl_dis=true \
         ro.qualcomm.sensors.smd=true
 
-# PRODUCT_PROPERTY_OVERRIDES += ro.qualcomm.cabl=1 hw.cabl.level=Auto
+PRODUCT_PROPERTY_OVERRIDES += \
+	ro.qualcomm.cabl=1 \
+	hw.cabl.level=Auto \
+	persist.qcom.cabl.video_only=1
+
 
 # Configure libhwui
 PRODUCT_PROPERTY_OVERRIDES += \
